@@ -4,57 +4,127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timer App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="container">
-    <h1 class="app-title">Timer</h1>
-
-    <div class="mode-tabs">
-      <button class="tab active" data-mode="stopwatch">ストップウォッチ</button>
-      <button class="tab" data-mode="countdown">カウントダウン</button>
-    </div>
-
-    <!-- Stopwatch -->
-    <div class="panel" id="stopwatch-panel">
-      <div class="display" id="sw-display">00:00.00</div>
-      <div class="controls">
-        <button class="btn btn-start" id="sw-start">スタート</button>
-        <button class="btn btn-reset" id="sw-reset">リセット</button>
-      </div>
-      <ul class="laps" id="sw-laps"></ul>
-    </div>
-
-    <!-- Countdown -->
-    <div class="panel hidden" id="countdown-panel">
-      <div class="input-row" id="cd-input-row">
-        <div class="time-input-group">
-          <input type="number" id="cd-hours" class="time-input" value="0" min="0" max="99" />
-          <label>時間</label>
-        </div>
-        <span class="sep">:</span>
-        <div class="time-input-group">
-          <input type="number" id="cd-minutes" class="time-input" value="5" min="0" max="59" />
-          <label>分</label>
-        </div>
-        <span class="sep">:</span>
-        <div class="time-input-group">
-          <input type="number" id="cd-seconds" class="time-input" value="0" min="0" max="59" />
-          <label>秒</label>
-        </div>
-      </div>
-      <div class="display hidden" id="cd-display">05:00.00</div>
-      <div class="progress-ring-wrap">
-        <svg class="progress-ring hidden" id="cd-ring" viewBox="0 0 200 200">
-          <circle class="ring-bg" cx="100" cy="100" r="88" />
-          <circle class="ring-fg" id="cd-ring-fg" cx="100" cy="100" r="88" />
+    <header class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="12" stroke="url(#lg)" stroke-width="2"/>
+          <path d="M14 8v6l4 2" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="lg" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
         </svg>
+        <span>Timer</span>
       </div>
-      <div class="controls">
-        <button class="btn btn-start" id="cd-start">スタート</button>
-        <button class="btn btn-reset" id="cd-reset">リセット</button>
+    </header>
+
+    <div class="card">
+      <div class="mode-tabs">
+        <button class="tab active" data-mode="stopwatch">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 5V3M9 3h6M16.5 8.5l1.5-1.5"/></svg>
+          ストップウォッチ
+        </button>
+        <button class="tab" data-mode="countdown">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v2M3 12H1M12 21v2M21 12h2"/></svg>
+          カウントダウン
+        </button>
       </div>
-      <div class="finished-msg hidden" id="cd-finished">⏰ 時間になりました！</div>
+
+      <!-- Stopwatch -->
+      <div class="panel" id="stopwatch-panel">
+        <div class="time-wrap">
+          <div class="time-ring">
+            <svg class="ring-svg" viewBox="0 0 220 220">
+              <circle class="ring-track" cx="110" cy="110" r="96"/>
+              <circle class="ring-fill" id="sw-ring-fill" cx="110" cy="110" r="96"/>
+            </svg>
+            <div class="time-inner">
+              <div class="display" id="sw-display">00:00.00</div>
+              <div class="status-label" id="sw-status">準備完了</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-icon" id="sw-reset" title="リセット">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="btn-main" id="sw-start">スタート</button>
+          <button class="btn-icon" id="sw-lap" title="ラップ" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v10l4 4"/><circle cx="12" cy="12" r="10"/></svg>
+          </button>
+        </div>
+
+        <div class="laps-wrap">
+          <ul class="laps" id="sw-laps"></ul>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="panel hidden" id="countdown-panel">
+        <div class="time-wrap">
+          <div class="time-ring">
+            <svg class="ring-svg" viewBox="0 0 220 220">
+              <circle class="ring-track" cx="110" cy="110" r="96"/>
+              <circle class="ring-fill" id="cd-ring-fill" cx="110" cy="110" r="96"/>
+            </svg>
+            <div class="time-inner">
+              <div id="cd-input-row" class="cd-input-row">
+                <div class="num-field">
+                  <button class="num-btn" data-target="cd-hours" data-dir="up">▲</button>
+                  <input type="number" id="cd-hours" class="time-input" value="0" min="0" max="99"/>
+                  <button class="num-btn" data-target="cd-hours" data-dir="down">▼</button>
+                  <span class="unit">h</span>
+                </div>
+                <span class="colon">:</span>
+                <div class="num-field">
+                  <button class="num-btn" data-target="cd-minutes" data-dir="up">▲</button>
+                  <input type="number" id="cd-minutes" class="time-input" value="5" min="0" max="59"/>
+                  <button class="num-btn" data-target="cd-minutes" data-dir="down">▼</button>
+                  <span class="unit">m</span>
+                </div>
+                <span class="colon">:</span>
+                <div class="num-field">
+                  <button class="num-btn" data-target="cd-seconds" data-dir="up">▲</button>
+                  <input type="number" id="cd-seconds" class="time-input" value="0" min="0" max="59"/>
+                  <button class="num-btn" data-target="cd-seconds" data-dir="down">▼</button>
+                  <span class="unit">s</span>
+                </div>
+              </div>
+              <div class="display hidden" id="cd-display">05:00.00</div>
+              <div class="status-label" id="cd-status">時間を設定</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-icon" id="cd-reset" title="リセット">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="btn-main" id="cd-start">スタート</button>
+          <div class="btn-icon" style="visibility:hidden"></div>
+        </div>
+
+        <div class="finished-msg hidden" id="cd-finished">
+          <span class="finished-icon">⏰</span>
+          <span>時間になりました！</span>
+        </div>
+      </div>
     </div>
   </div>
 
