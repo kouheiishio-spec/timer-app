@@ -1,0 +1,203 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0f13;
+  --surface: #1a1a24;
+  --border: #2e2e3e;
+  --accent: #7c6fea;
+  --accent-light: #a99ff5;
+  --danger: #ea6f6f;
+  --text: #e8e8f0;
+  --muted: #7a7a90;
+  --radius: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.app-title {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Tabs */
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  margin-bottom: 32px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(124,111,234,.4);
+}
+
+/* Panel */
+.panel { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.hidden { display: none !important; }
+
+/* Display */
+.display {
+  font-size: 4rem;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Controls */
+.controls { display: flex; gap: 12px; }
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+}
+
+.btn-start {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124,111,234,.35);
+}
+
+.btn-start:hover { background: var(--accent-light); transform: translateY(-1px); }
+.btn-start.running { background: var(--danger); box-shadow: 0 4px 16px rgba(234,111,111,.35); }
+
+.btn-reset {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-reset:hover { color: var(--text); border-color: var(--muted); }
+
+/* Lap list */
+.laps {
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.laps li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.laps li span:last-child { color: var(--text); }
+
+/* Countdown input */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-input {
+  width: 72px;
+  padding: 10px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-align: center;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.time-input:focus { border-color: var(--accent); }
+.time-input::-webkit-inner-spin-button { display: none; }
+
+.time-input-group label {
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+
+.sep { font-size: 1.6rem; color: var(--muted); margin-bottom: 18px; }
+
+/* Progress ring */
+.progress-ring-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.progress-ring { width: 200px; height: 200px; transform: rotate(-90deg); }
+
+.ring-bg { fill: none; stroke: var(--surface); stroke-width: 10; }
+
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .5s linear;
+  filter: drop-shadow(0 0 6px rgba(124,111,234,.6));
+}
+
+/* Finished */
+.finished-msg {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--danger);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse { from { opacity: .6; } to { opacity: 1; } }

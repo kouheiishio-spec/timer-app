@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title">Timer</h1>
+
+    <div class="mode-tabs">
+      <button class="tab active" data-mode="stopwatch">ストップウォッチ</button>
+      <button class="tab" data-mode="countdown">カウントダウン</button>
+    </div>
+
+    <!-- Stopwatch -->
+    <div class="panel" id="stopwatch-panel">
+      <div class="display" id="sw-display">00:00.00</div>
+      <div class="controls">
+        <button class="btn btn-start" id="sw-start">スタート</button>
+        <button class="btn btn-reset" id="sw-reset">リセット</button>
+      </div>
+      <ul class="laps" id="sw-laps"></ul>
+    </div>
+
+    <!-- Countdown -->
+    <div class="panel hidden" id="countdown-panel">
+      <div class="input-row" id="cd-input-row">
+        <div class="time-input-group">
+          <input type="number" id="cd-hours" class="time-input" value="0" min="0" max="99" />
+          <label>時間</label>
+        </div>
+        <span class="sep">:</span>
+        <div class="time-input-group">
+          <input type="number" id="cd-minutes" class="time-input" value="5" min="0" max="59" />
+          <label>分</label>
+        </div>
+        <span class="sep">:</span>
+        <div class="time-input-group">
+          <input type="number" id="cd-seconds" class="time-input" value="0" min="0" max="59" />
+          <label>秒</label>
+        </div>
+      </div>
+      <div class="display hidden" id="cd-display">05:00.00</div>
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring hidden" id="cd-ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="88" />
+          <circle class="ring-fg" id="cd-ring-fg" cx="100" cy="100" r="88" />
+        </svg>
+      </div>
+      <div class="controls">
+        <button class="btn btn-start" id="cd-start">スタート</button>
+        <button class="btn btn-reset" id="cd-reset">リセット</button>
+      </div>
+      <div class="finished-msg hidden" id="cd-finished">⏰ 時間になりました！</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
